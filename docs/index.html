@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultisenseMagic — Evidence-Driven Smartphone Measurement Lab</title>
+  <meta name="description" content="Download MultisenseMagic debug APK (Android 5.0–15, Samsung Galaxy compatible) and follow development progress for this evidence-driven multi-sensor measurement lab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M2 13h4l2.5-6 4 11 3-8 2.5 3H22" stroke="#57c4c6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>MultisenseMagic</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="active" href="index.html">Overview</a>
+        <a href="progress.html">Progress</a>
+        <a href="feasibility.html">Physics Lab</a>
+        <a href="https://github.com/shek-hrd/MultisenseMagic">GitHub</a>
+        <a class="nav-dl" href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">Download APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Android Measurement Lab &middot; v0.1.0-lab-debug</p>
+          <h1>Measure more with the sensors already in your phone.</h1>
+          <p class="lead">
+            MultisenseMagic combines raw smartphone sensors, calibration, and signal processing to make useful—and occasionally surprising—measurements, while clearly separating <strong>Reliable</strong> readings from <strong>Estimates</strong> and <strong>Experimental</strong> tricks.
+          </p>
+          <div class="cta-row">
+            <a id="hero-download-btn" class="btn btn-primary" href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">
+              Download Debug APK (895 KB)
+            </a>
+            <a class="btn btn-secondary" href="progress.html">View Development Progress</a>
+            <a class="btn btn-secondary" href="feasibility.html">Explore Physics Lab</a>
+          </div>
+        </div>
+
+        <aside class="download-panel" aria-label="Latest APK build details">
+          <h2>Latest Test Build</h2>
+          <p class="download-meta">Ready to sideload directly onto Samsung Galaxy phones and tablets. Zero third-party runtime dependencies.</p>
+
+          <dl class="spec-list">
+            <div>
+              <dt class="spec-label">Version</dt>
+              <dd class="spec-value">0.1.0-lab-debug</dd>
+            </div>
+            <div>
+              <dt class="spec-label">Package Size</dt>
+              <dd class="spec-value">895 KB (916,292 B)</dd>
+            </div>
+            <div>
+              <dt class="spec-label">Compatibility</dt>
+              <dd class="spec-value">API 21–34 (Android 5+)</dd>
+            </div>
+            <div>
+              <dt class="spec-label">TDD Tests</dt>
+              <dd class="spec-value">24 / 24 passing</dd>
+            </div>
+          </dl>
+
+          <div class="checksum-box">
+            <span id="apk-sha256" class="checksum-text" data-full="7160a36ad898b4b7f03ac95b89e346ff9aab814757b6ecf90c226ba9f3807b43">
+              SHA-256: 7160a36ad898b4b7f03ac95b89e346ff9aab814757b6ecf90c226ba9f3807b43
+            </span>
+            <button id="copy-sha-btn" class="copy-btn" type="button">Copy</button>
+          </div>
+
+          <a class="btn btn-primary" style="width: 100%;" href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">
+            Download MultisenseMagic-debug.apk
+          </a>
+          <p style="margin: 10px 0 0; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+            Also available on <a href="https://github.com/shek-hrd/MultisenseMagic/releases">GitHub Releases</a>
+          </p>
+
+          <button id="install-toggle-btn" class="install-toggle" type="button" aria-expanded="false">
+            How to install on Samsung Galaxy
+          </button>
+          <ol id="install-steps" class="install-steps">
+            <li>Tap <strong>Download APK</strong> above on your Samsung Galaxy.</li>
+            <li>Open the downloaded file from the notification shade or <strong>My Files &rarr; Downloads</strong>.</li>
+            <li>If prompted, allow <strong>Install unknown apps</strong> for your browser or My Files, then tap <strong>Install</strong>.</li>
+            <li>Open <strong>MultisenseMagic</strong> and tap <strong>Inspect</strong> on the home screen to see your phone's exact sensor list and max Hz.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <span class="metric-number">24 / 24</span>
+          <span class="metric-caption">Pure-Kotlin TDD unit tests passing</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-number">895 KB</span>
+          <span class="metric-caption">Debuggable APK size, zero bloat</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-number">API 21+</span>
+          <span class="metric-caption">Android 5.0 Lollipop &amp; newer</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-number">0</span>
+          <span class="metric-caption">Third-party runtime libraries</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="measurements">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Measurement Explorer (v0.1.0-lab)</h2>
+            <p>Every screen shows the active physical sensor, required permissions, hardware limitations, units, sample quality, and plain-language confidence proposals.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter measurements by evidence tier">
+            <button class="filter-btn active" type="button" data-filter="all">All (6)</button>
+            <button class="filter-btn" type="button" data-filter="reliable">Reliable</button>
+            <button class="filter-btn" type="button" data-filter="estimate">Estimate</button>
+            <button class="filter-btn" type="button" data-filter="experimental">Experimental</button>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card" data-tier="reliable">
+            <div class="card-top">
+              <span class="badge badge-reliable">Reliable</span>
+              <span class="spec-value" style="color: var(--text-muted); font-size: 0.75rem;">No permissions</span>
+            </div>
+            <h3>Tilt, Orientation &amp; Acceleration</h3>
+            <p>2D bubble level, pitch/roll/total inclination, gravity separation, and dynamic linear acceleration with saved flat zero-bias calibration.</p>
+            <div class="card-foot">Accelerometer (+ Gyroscope when present) &middot; BubbleLevelView</div>
+          </article>
+
+          <article class="card" data-tier="reliable">
+            <div class="card-top">
+              <span class="badge badge-reliable">Reliable</span>
+              <span class="spec-value" style="color: var(--text-muted); font-size: 0.75rem;">RECORD_AUDIO</span>
+            </div>
+            <h3>Audible Frequency &amp; Mains Hum</h3>
+            <p>Hann-windowed radix-2 FFT with log-parabolic peak interpolation, SNR, clipping percentage, musical note mapping, and 50/60/100/120 Hz hum hints.</p>
+            <div class="card-foot">Microphone PCM 16-bit mono &middot; SpectrumView</div>
+          </article>
+
+          <article class="card" data-tier="reliable estimate">
+            <div class="card-top">
+              <span class="badge badge-reliable">Reliable / Estimate</span>
+              <span class="spec-value" style="color: var(--text-muted); font-size: 0.75rem;">Location / Camera</span>
+            </div>
+            <h3>Approximate Speed</h3>
+            <p>GPS velocity outdoors via platform <code>LocationManager</code>, plus a clearly labeled Camera2 horizontal gradient-centroid shift fallback using a known scene width.</p>
+            <div class="card-foot">GPS (Reliable) or Camera2 fallback (Estimate) &middot; LivePlotView</div>
+          </article>
+
+          <article class="card" data-tier="reliable estimate">
+            <div class="card-top">
+              <span class="badge badge-reliable">Reliable / Estimate</span>
+              <span class="spec-value" style="color: var(--text-muted); font-size: 0.75rem;">Camera fallback</span>
+            </div>
+            <h3>Light Level (Illuminance)</h3>
+            <p>Direct hardware <code>TYPE_LIGHT</code> lux sensor when available, or Camera2 EV/ISO/shutter fallback estimate calibrated against a known reference lux value.</p>
+            <div class="card-foot">TYPE_LIGHT (Reliable) or Camera2 EV estimate &middot; LivePlotView</div>
+          </article>
+
+          <article class="card" data-tier="reliable">
+            <div class="card-top">
+              <span class="badge badge-reliable">Reliable</span>
+              <span class="spec-value" style="color: var(--text-muted); font-size: 0.75rem;">No permissions</span>
+            </div>
+            <h3>Magnetic-Field Changes</h3>
+            <p>Prefers <code>TYPE_MAGNETIC_FIELD_UNCALIBRATED</code> to avoid OS hard-iron compensation masking nearby anomalies, with baseline subtraction and Nyquist aliasing notes.</p>
+            <div class="card-foot">Raw/Calibrated Magnetometer &middot; &Delta;B anomaly detector</div>
+          </article>
+
+          <article class="card" data-tier="experimental">
+            <div class="card-top">
+              <span class="badge badge-experimental">Experimental</span>
+              <span class="spec-value" style="color: var(--text-muted); font-size: 0.75rem;">Safety warning</span>
+            </div>
+            <h3>Spring-Surface Mass Estimator</h3>
+            <p>Two-point modal ring-down frequency shift on compressible foam/sponge. Press gently and release unloaded (f0), with a known weight (f1), then an unknown object.</p>
+            <div class="card-foot">Accelerometer (fastest rate) + RingDownAnalyzer &middot; &plusmn;15–35%</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Separable Architecture</h2>
+            <p>Signal processing, calibration math, and uncertainty budgeting live in a pure Kotlin/JVM module with zero Android imports—so every algorithm is tested fast and stays portable.</p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <pre class="code-block">MultisenseMagic/
+├── core/   # Pure Kotlin/JVM (0 Android deps)
+│   ├── model/         EvidenceTier, SampleQuality
+│   ├── dsp/           SignalMath, Fft, RingDownAnalyzer
+│   ├── calibration/   Welford refiner, OLS fitter, 2-pt spring
+│   ├── uncertainty/   Error budget &amp; improvement proposals
+│   └── measurements/  5 v1 processors + Experimental scale
+└── app/    # Android API 21–34 (0 runtime deps)
+    ├── sensors/       Inventory, Motion, Audio, Mag, GPS, Cam2
+    ├── ui/            BubbleLevel, Spectrum, LivePlot Canvas
+    └── *.kt           Main, Measurement, SensorInventory</pre>
+
+          <div class="card" style="justify-content: center;">
+            <h3>Why this stays maintainable</h3>
+            <p><strong>No AndroidX, Compose, or Play Services bloat:</strong> platform Views and Canvas keep the APK under 1 MB and compatible back to Android 5.0.</p>
+            <p><strong>Honest uncertainty engine:</strong> diagnostics check calibration status, Nyquist aliasing limits, clipping, SNR, sample timing jitter, sample count, and spread—turning raw stats into plain-language next steps.</p>
+            <p><strong>Device inventory built in:</strong> inspect your Samsung Galaxy's exact sensor vendors, max sample rates, and Nyquist limits right inside the app.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>MultisenseMagic &middot; Evidence-driven smartphone measurement lab</span>
+      <div class="footer-links">
+        <a href="progress.html">Development Progress</a>
+        <a href="feasibility.html">Physics Feasibility Lab</a>
+        <a href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">APK Download</a>
+        <a href="https://github.com/shek-hrd/MultisenseMagic">Source on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

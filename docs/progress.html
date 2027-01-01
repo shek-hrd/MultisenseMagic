@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development Progress — MultisenseMagic</title>
+  <meta name="description" content="Milestone timeline, TDD verification results, and Phase 2/3 roadmap for MultisenseMagic." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M2 13h4l2.5-6 4 11 3-8 2.5 3H22" stroke="#57c4c6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>MultisenseMagic</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="progress.html">Progress</a>
+        <a href="feasibility.html">Physics Lab</a>
+        <a href="https://github.com/shek-hrd/MultisenseMagic">GitHub</a>
+        <a class="nav-dl" href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">Download APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Development Tracker</p>
+        <h1>Project Progress &amp; Roadmap</h1>
+        <p class="lead">
+          Phase 1 (<code>v0.1.0-lab-debug</code>) is complete with all 24 pure-Kotlin unit tests passing, a verified 895 KB debug APK, and direct download distribution.
+        </p>
+        <div class="progress-bar-track" style="max-width: 520px;" aria-label="Overall v1 completion 100 percent">
+          <div class="progress-bar-fill" style="width: 100%;"></div>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 8px;">
+          v0.1.0-lab Core Scope: 100% complete &middot; Phase 2 Experiments: next
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Milestones</h2>
+            <p>Track what is shipped, verified by tests, and planned next.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="milestone">
+            <div class="milestone-date">2026-12-31<br /><span class="badge badge-reliable" style="margin-top:6px;">Done</span></div>
+            <div>
+              <h3>1. Architecture &amp; Gradle Multi-Module Setup</h3>
+              <p>Split the repo into <code>:core</code> (pure Kotlin/JVM, zero Android deps) and <code>:app</code> (native Android Views + Canvas, <code>minSdk 21</code>, <code>targetSdk 34</code>, zero third-party runtime libraries).</p>
+            </div>
+          </article>
+
+          <article class="milestone">
+            <div class="milestone-date">2026-12-31<br /><span class="badge badge-reliable" style="margin-top:6px;">Done</span></div>
+            <div>
+              <h3>2. TDD Core Engine (Red &rarr; Green)</h3>
+              <p>Wrote failing JUnit tests first, then implemented <code>SignalMath</code>, radix-2 Cooley-Tukey <code>Fft</code> with Hann window &amp; parabolic peak interpolation, <code>RingDownAnalyzer</code>, Welford online refiner, least-squares fitter, two-point spring calibration, and <code>UncertaintyEngine</code>.</p>
+            </div>
+          </article>
+
+          <article class="milestone">
+            <div class="milestone-date">2026-12-31<br /><span class="badge badge-reliable" style="margin-top:6px;">Done</span></div>
+            <div>
+              <h3>3. Five Core Measurements + Experimental Scale + Android UI</h3>
+              <p>Wired hardware sensor sources (Motion, AudioRecord PCM, Light, Uncalibrated Magnetometer, GPS, Camera2 fallback), custom Canvas visualizations, 4-step guided workflow, persistent <code>SharedPreferences</code> calibration, and the Device Sensor Inventory screen.</p>
+            </div>
+          </article>
+
+          <article class="milestone">
+            <div class="milestone-date">2026-12-31<br /><span class="badge badge-reliable" style="margin-top:6px;">Done</span></div>
+            <div>
+              <h3>4. Debuggable APK Verification</h3>
+              <p>Built <code>app-debug.apk</code> (895 KB), verified via <code>aapt2</code>: <code>sdkVersion: 21</code>, <code>targetSdkVersion: 34</code>, <code>application-debuggable</code>, all optional hardware features marked <code>not-required</code>.</p>
+            </div>
+          </article>
+
+          <article class="milestone">
+            <div class="milestone-date">2027-01-01<br /><span class="badge badge-reliable" style="margin-top:6px;">Done</span></div>
+            <div>
+              <h3>5. GitHub Pages Progress Site &amp; Direct APK Distribution</h3>
+              <p>Published this progress site, interactive two-point spring-scale calculator, SHA-256 verification, Samsung Galaxy install guide, and automated CI workflow for testing and building APKs.</p>
+            </div>
+          </article>
+
+          <article class="milestone">
+            <div class="milestone-date">Phase 2<br /><span class="badge badge-estimate" style="margin-top:6px;">Planned</span></div>
+            <div>
+              <h3>6. Fulcrum Balance Scale &amp; Mains 50/60 Hz Flicker</h3>
+              <p>Add torque-balance seesaw mass mode using tilt precision, plus camera rolling-shutter 100/120 Hz lamp flicker detection to identify 50 Hz / 60 Hz mains frequency cleanly.</p>
+            </div>
+          </article>
+
+          <article class="milestone">
+            <div class="milestone-date">Phase 3<br /><span class="badge badge-experimental" style="margin-top:6px;">Planned</span></div>
+            <div>
+              <h3>7. Acoustic Rangefinder, Doppler Speed &amp; Calibration Games</h3>
+              <p>Speaker-chirp echo distance &amp; RT60, near-ultrasonic Doppler moving-object speed, vibration/motor RPM FFT analyzer, and mini-games (Bubble Balance, Hum Hunter, Spring-Tapper) that train steadier calibration captures.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Unit Test Suite Results (<code>:core:test</code>)</h2>
+            <p>Latest verified run on OpenJDK 21 / Gradle 8.8.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test Suite</th>
+                <th>Tests</th>
+                <th>Failures</th>
+                <th>Coverage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>DspAndFftTest</code></td>
+                <td>8</td>
+                <td>0</td>
+                <td>Mean/variance/RMS/median, Hann window, FFT peak interpolation, clipping, 50 Hz mains hum, silence, damped ring-down, tilt geometry</td>
+              </tr>
+              <tr>
+                <td><code>CalibrationAndLearningTest</code></td>
+                <td>6</td>
+                <td>0</td>
+                <td>OLS scale+offset fit, single-point offset, Welford running refiner, two-point spring mass math, invalid frequency rejection, store round-trip</td>
+              </tr>
+              <tr>
+                <td><code>UncertaintyEngineTest</code></td>
+                <td>4</td>
+                <td>0</td>
+                <td>Clean calibrated HIGH confidence, clipping/SNR/calibration proposals, Nyquist aliasing warning, experimental confidence cap</td>
+              </tr>
+              <tr>
+                <td><code>MeasurementsTest</code></td>
+                <td>6</td>
+                <td>0</td>
+                <td>Tilt gravity separation &amp; bias, 523 Hz audio tone, GPS + Camera speed, hardware + Camera lux, magnetometer &Delta;B, experimental spring scale</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>MultisenseMagic &middot; Built with TDD for Android API 21–34</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="feasibility.html">Physics Lab</a>
+        <a href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">Download APK</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Feasibility Lab — MultisenseMagic</title>
+  <meta name="description" content="Honest physics feasibility analysis for smartphone scales, AC wall/wire sensing, and clever multi-sensor tricks, plus an interactive two-point spring-scale calculator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M2 13h4l2.5-6 4 11 3-8 2.5 3H22" stroke="#57c4c6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>MultisenseMagic</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="progress.html">Progress</a>
+        <a class="active" href="feasibility.html">Physics Lab</a>
+        <a href="https://github.com/shek-hrd/MultisenseMagic">GitHub</a>
+        <a class="nav-dl" href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">Download APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Physics &amp; Sensor Limits</p>
+        <h1>What Can a Phone Really Measure?</h1>
+        <p class="lead">
+          An honest engineering breakdown of clever multi-sensor tricks—where calibration unlocks surprising measurements, and where hardware or physics pushes back.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="calc-panel">
+          <span class="badge badge-experimental">Interactive Sandbox</span>
+          <h2 style="margin: 10px 0 6px; font-size: 1.35rem;">Two-Point Spring-Surface Mass Calculator</h2>
+          <p style="margin: 0; color: var(--text-soft); font-size: 0.92rem;">
+            Try the exact formula used in MultisenseMagic's experimental scale. By measuring unloaded bounce (<code>f0</code>) and a known weight (<code>f1</code>), the unknown foam stiffness and phone effective mass cancel out.
+          </p>
+
+          <div class="calc-grid">
+            <div class="field">
+              <label for="calc-f0">Unloaded f0 (Hz)</label>
+              <input id="calc-f0" type="number" step="0.1" value="9.0" />
+            </div>
+            <div class="field">
+              <label for="calc-mref">Known ref mass (g)</label>
+              <input id="calc-mref" type="number" step="10" value="500" />
+            </div>
+            <div class="field">
+              <label for="calc-f1">With ref mass f1 (Hz)</label>
+              <input id="calc-f1" type="number" step="0.1" value="5.0" />
+            </div>
+            <div class="field">
+              <label for="calc-f2">Unknown bounce f2 (Hz)</label>
+              <input id="calc-f2" type="number" step="0.1" value="6.0" />
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <span id="calc-result" class="calc-result">~279 g</span>
+            <span id="calc-note" class="calc-note">Estimated range &plusmn;20%</span>
+          </div>
+
+          <p class="formula-note">
+            m<sub>x</sub> = m<sub>ref</sub> &middot; ((f<sub>0</sub> / f<sub>2</sub>)&sup2; &minus; 1) / ((f<sub>0</sub> / f<sub>1</sub>)&sup2; &minus; 1)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Feasibility Matrix</h2>
+            <p>Why some "genius" ideas work as reliable tools, others as rough experiments, and a few hit hard physical limits.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Idea</th>
+                <th>Tier / Verdict</th>
+                <th>Clever Method</th>
+                <th>Key Limitation / Caveat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Soft-surface bounce scale</strong></td>
+                <td><span class="badge badge-experimental">Experimental</span></td>
+                <td>Two-point modal ring-down frequency shift on foam/sponge (gentle press &amp; release).</td>
+                <td>Foam hysteresis, object coupling, and 100–400 Hz accel limits yield wide error bars (&plusmn;15–35%). Never drop hard objects on the screen.</td>
+              </tr>
+              <tr>
+                <td><strong>Fulcrum / seesaw balance</strong></td>
+                <td><span class="badge badge-estimate">Estimate</span></td>
+                <td>Rigid ruler on a pencil pivot; phone reads tilt &theta; to null point against a known counterweight.</td>
+                <td>Torque balance (m<sub>1</sub>d<sub>1</sub> = m<sub>2</sub>d<sub>2</sub>) is surprisingly accurate once pivot friction and lever center-of-mass are accounted for.</td>
+              </tr>
+              <tr>
+                <td><strong>Drop impact height peak</strong></td>
+                <td><span class="badge badge-limit">Poor Method</span></td>
+                <td>Measuring peak G when dropping an object near the phone.</td>
+                <td>Peak acceleration depends heavily on object hardness/elasticity, not just mass. Modal ring-down beats impact peaks.</td>
+              </tr>
+              <tr>
+                <td><strong>Capacitive screen scale</strong></td>
+                <td><span class="badge badge-limit">Not Reliable</span></td>
+                <td>Reading <code>MotionEvent.getPressure()</code> on the display.</td>
+                <td>Android screens lack standardized force sensors; pressure values mostly reflect contact ellipse area of conductive touch.</td>
+              </tr>
+              <tr>
+                <td><strong>Mains frequency (50 / 60 Hz)</strong></td>
+                <td><span class="badge badge-estimate">Estimate</span></td>
+                <td>Camera rolling-shutter flicker (100/120 Hz on AC lamps) or microphone FFT hum near appliances.</td>
+                <td>Magnetometers capping at 50–100 Hz hit the Nyquist limit (f<sub>s</sub>/2) and alias 50/60 Hz unless sampling exceeds 120 Hz.</td>
+              </tr>
+              <tr>
+                <td><strong>AC current (amperage)</strong></td>
+                <td><span class="badge badge-experimental">Experimental</span></td>
+                <td><code>TYPE_MAGNETIC_FIELD_UNCALIBRATED</code> RMS delta calibrated with a known resistive load.</td>
+                <td>Standard twin-core cables cancel live and neutral magnetic fields. Works only on a separated single conductor at fixed distance.</td>
+              </tr>
+              <tr>
+                <td><strong>Wall / wire voltage</strong></td>
+                <td><span class="badge badge-limit">Not Direct</span></td>
+                <td>Presence/proximity only, or power estimate using a manually entered nominal voltage (e.g., 230 V).</td>
+                <td>No exposed E-field probe or safe galvanic contact. Hand grounding, insulation, and air gap dominate any capacitive pickup.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>What Else Could Be Done</h2>
+            <p>High-value multi-sensor ideas queued for future lab modules and calibration mini-games.</p>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-top"><span class="badge badge-reliable">Strong Candidate</span></div>
+            <h3>Vibration &amp; Motor RPM Analyzer</h3>
+            <p>Place the phone on a fan, washing machine, or frame. Fused accelerometer + mic FFT turns dominant peaks (e.g., 30 Hz = 1,800 RPM) into balance diagnostics.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="badge badge-estimate">Estimate</span></div>
+            <h3>Acoustic Echo Distance &amp; RT60</h3>
+            <p>Emit a short speaker chirp and cross-correlate the microphone echo to estimate wall/ceiling distance and room reverberation time.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="badge badge-estimate">Estimate</span></div>
+            <h3>Doppler Motion Detector</h3>
+            <p>Emit an 18–20 kHz tone and track microphone frequency shifts to measure approaching or receding hand/object velocity.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="badge badge-reliable">Calibration UX</span></div>
+            <h3>Sensor Mini-Games</h3>
+            <p><em>Bubble Balance</em> trains steady hands for gyro bias calibration, <em>Hum Hunter</em> guides quiet sweeps for baseline mapping, and <em>Spring-Tapper</em> coaches clean non-clipping ring-downs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>MultisenseMagic &middot; Honest measurement engineering</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="progress.html">Progress</a>
+        <a href="downloads/MultisenseMagic-debug.apk" download="MultisenseMagic-debug.apk">Download APK</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
